@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1d">
+<title>Create Account | NovaHub</title>
+
+<style>
+:root {
+  --bg: #0b0812;
+  --panel: #171121;
+  --purple: #9b5cff;
+  --silver: #d9d5e2;
+  --muted: #aaa1b8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at top, #30204c 0%, transparent 48%),
+    var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 24px;
+  border: 1px solid #443354;
+  border-radius: 22px;
+  background: rgba(23,17,33,.96);
+  box-shadow: 0 20px 70px #0008;
+}
+.brand {
+  color: var(--silver);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.brand span { color: var(--purple); }
+.tag {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 7px 10px;
+  border: 1px solid #67449b;
+  border-radius: 30px;
+  color: #d6baff;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+h1 { margin: 17px 0 8px; font-size: 29px; }
+p { color: var(--muted); line-height: 1.6; font-size: 14px; }
+label {
+  display: block;
+  margin: 17px 0 8px;
+  color: var(--silver);
+  font-size: 13px;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #443752;
+  border-radius: 10px;
+  background: #0f0b17;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+input:focus { border-color: var(--purple); }
+button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #8040e8, #b16cff);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: wait; }
+#message {
+  display: none;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #241b32;
+  overflow-wrap: anywhere;
+}
+.links { margin-top: 22px; text-align: center; }
+a { color: #c6a0ff; text-decoration: none; }
+.small { font-size: 12px; }
+</style>
+</head>
+
+<body>
+<main class="card">
+  <div class="brand">Nova<span>Hub</span></div>
+  <div class="tag">YOUR DIGITAL SERVICES HUB</div>
+
+  <h1>Create your account</h1>
+  <p>Join NovaHub to access your digital services from one place.</p>
+
+  <form id="signupForm">
+    <label for="name">Full name</label>
+    <input id="name" type="text" autocomplete="name"
+      placeholder="Enter your full name" required maxlength="80">
+
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="email"
+      placeholder="you@example.com" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="new-password"
+      placeholder="At least 8 characters" minlength="8" required>
+
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" type="password" autocomplete="new-password"
+      placeholder="Enter your password again" minlength="8" required>
+
+    <button id="submitBtn" type="submit">Create Account</button>
+  </form>
+
+  <div id="message" role="status" aria-live="polite"></div>
+
+  <div class="links">
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+    <p class="small"><a href="index.html">← Back to NovaHub homepage</a></p>
+  </div>
+</main>
+
+<script type="module">
+import { createClient } from
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Add your Supabase PROJECT URL and PUBLISHABLE KEY here.
+// Never put a Supabase secret/service_role key in this file.
+const SUPABASE_URL = 'YOUR_SUPABASE_PROJECT_URL';
+const SUPABASE_PUBLISHABLE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+
+const form = document.getElementById('signupForm');
+const message = document.getElementById('message');
+const button = document.getElementById('submitBtn');
+
+function showMessage(text) {
+  message.textContent = text;
+  message.style.display = 'block';
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  message.style.display = 'none';
+
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirm = document.getElementById('confirm').value;
+
+  if (password !== confirm) {
+    showMessage('Your passwords do not match.');
+    return;
+  }
+
+  if (
+    SUPABASE_URL.includes('YOUR_SUPABASE') ||
+    SUPABASE_PUBLISHABLE_KEY.includes('YOUR_SUPABASE')
+  ) {
+    showMessage(
+      'Account setup is not connected yet. Add your Supabase project URL and publishable key to activate registration.'
+    );
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Creating account...';
+
+  try {
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: name },
+        emailRedirectTo: new URL(
+          'dashboard.html', window.location.href
+        ).href
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      showMessage('Account created. Opening your dashboard...');
+      window.location.href = 'dashboard.html';
+    } else {
+      showMessage(
+        'Registration request received. Check your email for a confirmation link before logging in.'
+      );
+    }
+  } catch (error) {
+    showMessage(error.message || 'Registration failed. Please try again.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Create Account';
+  }
+});
+</script>
+</body>
+</html>
