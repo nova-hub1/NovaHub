@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0812">
+<title>NovaHub | Customer Dashboard</title>
+<style>
+:root{
+  --bg:#0b0812;--panel:#171120;--panel2:#21172e;
+  --purple:#a855f7;--light:#d8b4fe;--silver:#e5e1ed;
+  --muted:#aaa0b7;--line:rgba(216,180,254,.16);
+  --green:#86efac;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,sans-serif;
+  background:radial-gradient(ellipse at 75% 0%,#38204c,transparent 34%),var(--bg);
+  color:#fff;min-height:100vh
+}
+button,a{font:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}
+.sidebar{padding:27px 17px;background:#0d0914;border-right:1px solid var(--line)}
+.logo{font-size:25px;font-weight:950;letter-spacing:-1px}
+.logo span{color:var(--purple)}
+.brand-sub{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+.nav-label{font-size:10px;letter-spacing:2px;color:#83768f;font-weight:800;margin:36px 10px 12px}
+.nav a,.nav button{
+  display:block;width:100%;text-align:left;padding:12px 13px;
+  border:1px solid transparent;border-radius:10px;
+  background:transparent;color:var(--muted);font-size:13px;margin:4px 0
+}
+.nav a:hover,.nav button:hover,.nav .active{
+  color:white;background:#251632;border-color:var(--line)
+}
+.side-card{margin-top:35px;padding:15px;border:1px solid var(--line);border-radius:13px;background:#171020}
+.side-card strong{font-size:12px}
+.side-card p{color:var(--muted);font-size:11px;line-height:1.8;margin-top:7px}
+main{min-width:0;padding:25px clamp(16px,3vw,36px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.topbar h2{font-size:16px}
+.topbar p{font-size:11px;color:var(--muted);margin-top:4px}
+.top-right{display:flex;align-items:center;gap:10px}
+.pill{font-size:10px;color:#dfc4ff;border:1px solid var(--line);border-radius:30px;padding:8px 11px}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#38204c;border:1px solid #7549a0;font-weight:800}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:28px 0 22px}
+.kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--light);margin-bottom:10px}
+h1{font-size:clamp(26px,4vw,37px);letter-spacing:-1.3px;line-height:1.15}
+h1 span{color:#c084fc}
+.welcome p{font-size:12px;color:var(--muted);line-height:1.8;margin-top:9px;max-width:580px}
+.date-chip{font-size:11px;color:var(--silver);border:1px solid var(--line);padding:10px 12px;border-radius:10px;white-space:nowrap}
+.balance{
+  display:grid;grid-template-columns:1.4fr 1fr;gap:20px;
+  padding:25px;border-radius:19px;
+  background:linear-gradient(115deg,#59278a,#35184e 58%,#21142e);
+  border:1px solid rgba(231,211,255,.25);
+  position:relative;overflow:hidden
+}
+.balance:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff18;border-radius:50%;right:-75px;top:-100px;box-shadow:0 0 0 30px #ffffff06,0 0 0 60px #ffffff04;pointer-events:none}
+.balance-label{font-size:11px;color:#eadcff}
+.balance-value{font-size:30px;font-weight:850;letter-spacing:-1px;margin:8px 0}
+.balance-note{font-size:10px;color:#e2c9f5;line-height:1.8}
+.balance-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:9px;padding:11px 14px;font-weight:800;font-size:11px}
+.btn-light{background:#fff;color:#351747}
+.btn-ghost{border:1px solid #ffffff45;background:#ffffff0d;color:white}
+.balance-right{align-self:center;position:relative;z-index:1}
+.balance-right .mini-label{font-size:10px;color:#e5d2f6}
+.balance-right h3{font-size:18px;margin:8px 0}
+.balance-right p{font-size:11px;color:#e1c9f4;line-height:1.8}
+.notice{display:flex;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#171020;margin-top:15px;font-size:11px;line-height:1.8;color:var(--muted)}
+.notice strong{color:#e8d5ff}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:29px 0 15px}
+.section-head h2{font-size:19px}
+.section-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.small-link{font-size:11px;color:var(--light)}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.service{
+  display:block;text-align:left;width:100%;padding:17px 15px;
+  border:1px solid var(--line);border-radius:15px;
+  background:linear-gradient(145deg,#21172e,#120e1a);color:white;transition:.2s
+}
+.service:hover{transform:translateY(-3px);border-color:var(--purple)}
+.service-icon{width:43px;height:43px;border-radius:12px;background:#382049;display:grid;place-items:center;font-size:21px;margin-bottom:17px}
+.service h3{font-size:13px;margin-bottom:7px}
+.service p{font-size:10px;line-height:1.7;color:var(--muted);min-height:35px}
+.service .link{display:block;margin-top:13px;color:var(--light);font-size:10px;font-weight:800}
+.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.offer{border:1px solid var(--line);border-radius:14px;padding:17px;background:#171020}
+.offer .tag{font-size:9px;color:var(--light);letter-spacing:1px;font-weight:800}
+.offer h3{font-size:14px;margin:10px 0 7px}
+.offer p{font-size:11px;line-height:1.8;color:var(--muted)}
+.offer button{width:100%;margin-top:13px;padding:10px;border-radius:8px;background:#281a36;border:1px solid var(--line);color:white;font-size:10px;font-weight:800}
+.lower{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:23px}
+.panel{border:1px solid var(--line);border-radius:15px;background:#15101d;padding:19px;min-width:0}
+.panel h2{font-size:16px}
+.panel .desc{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.8}
+.empty{padding:25px 10px;text-align:center}
+.empty .icon{font-size:27px;margin-bottom:8px}
+.empty strong{font-size:12px}
+.empty p{font-size:11px;color:var(--muted);line-height:1.8;margin-top:7px}
+.quick-action{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:white;text-align:left;font-size:12px}
+.quick-action:last-child{border-bottom:0}
+.quick-action span:last-child{color:var(--light)}
+.footer{text-align:center;padding:28px 0 4px;color:#81768c;font-size:10px}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#000c;padding:18px;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-box{width:min(420px,100%);background:#171120;border:1px solid #70419a;border-radius:17px;padding:23px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.modal-head h2{font-size:20px}
+.close{font-size:26px;color:white;background:none;border:0}
+.modal-box p{font-size:12px;line-height:1.9;color:var(--muted)}
+.modal-box .btn{width:100%;margin-top:17px;background:linear-gradient(90deg,#7e22ce,#a855f7);color:white}
+@media(max-width:1000px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:none}main{padding:18px 14px}.lower{grid-template-columns:1fr}.welcome{align-items:flex-start}.date-chip{display:none}.balance{grid-template-columns:1fr}.balance-right{border-top:1px solid #ffffff30;padding-top:15px}.services{gap:10px}}
+@media(max-width:390px){.service{padding:13px 11px}.service h3{font-size:12px}.service p{font-size:9px}.balance{padding:19px}.balance-value{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="logo" href="index.html">NOVA<span>HUB</span></a>
+    <p class="brand-sub">YOUR DIGITAL WORLD, CONNECTED</p>
+
+    <div class="nav-label">MAIN MENU</div>
+    <nav class="nav">
+      <a class="active" href="#overview">⌂ &nbsp; Dashboard</a>
+      <a href="#services">◈ &nbsp; Buy a Service</a>
+      <a href="#orders">▤ &nbsp; My Orders</a>
+    </nav>
+
+    <div class="nav-label">ACCOUNT</div>
+    <nav class="nav">
+      <button data-action="My Profile">◎ &nbsp; My Profile</button>
+      <button data-action="Fund Account">＋ &nbsp; Fund Wallet</button>
+      <button data-action="Transaction History">↻ &nbsp; Transactions</button>
+    </nav>
+
+    <div class="side-card">
+      <strong>✦ Welcome to NovaHub</strong>
+      <p>Your digital services destination. Browse the available categories while we prepare live ordering.</p>
+    </div>
+  </aside>
+
+  <main id="overview">
+    <header class="topbar">
+      <div>
+        <h2>Customer Dashboard</h2>
+        <p>Manage your digital services in one place.</p>
+      </div>
+      <div class="top-right">
+        <span class="pill">SITE PREVIEW</span>
+        <div class="avatar" title="Guest">G</div>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <div class="kicker">WELCOME TO NOVAHUB</div>
+        <h1>Everything you need.<br><span>One digital destination.</span></h1>
+        <p>Discover data, airtime, bills and social media services through a clean, convenient marketplace built with you in mind.</p>
+      </div>
+      <div class="date-chip">✦ &nbsp; Customer portal</div>
+    </section>
+
+    <section class="balance" aria-label="Wallet overview">
+      <div>
+        <div class="balance-label">MY WALLET BALANCE</div>
+        <div class="balance-value">₦ — — —</div>
+        <div class="balance-note">Your balance will appear here after secure account and wallet setup.</div>
+        <div class="balance-actions">
+          <button class="btn btn-light" data-action="Fund Account">＋ Fund Wallet</button>
+          <button class="btn btn-ghost" data-action="Transaction History">View Transactions ↗</button>
+        </div>
+      </div>
+      <div class="balance-right">
+        <div class="mini-label">YOUR NOVAHUB ACCOUNT</div>
+        <h3>One hub. More convenience.</h3>
+        <p>Find your preferred digital service, review its details and access ordering once live services are enabled.</p>
+      </div>
+    </section>
+
+    <div class="notice">
+      <span>✦</span>
+      <div><strong>Ordering status:</strong> This dashboard is ready for interface testing. Live supplier connections, checkout and wallet funding still need to be configured. No payment can be made from this preview.</div>
+    </div>
+
+    <section id="services">
+      <div class="section-head">
+        <div><h2>Shop Digital Services</h2><p>Choose a category to explore.</p></div>
+        <a class="small-link" href="index.html">Visit homepage ↗</a>
+      </div>
+      <div class="services">
+        <button class="service" data-service="Data">
+          <span class="service-icon">◈</span>
+          <h3>Buy Data</h3>
+          <p>Explore mobile data plans for your everyday browsing needs.</p>
+          <span class="link">Explore service →</span>
+        </button>
+        <button class="service" data-service="Airtime">
+          <span class="service-icon">⌁</span>
+          <h3>Buy Airtime</h3>
+          <p>Get ready to recharge your mobile line conveniently.</p>
+          <span class="link">Explore service →</span>
+        </button>
+        <button class="service" data-service="Bills">
+          <span class="service-icon">▤</span>
+          <h3>Pay Bills</h3>
+          <p>Planned electricity and cable TV payment options.</p>
+          <span class="link">Explore service →</span>
+        </button>
+        <button class="service" data-service="Social Media Services">
+          <span class="service-icon">✧</span>
+          <h3>Social Services</h3>
+          <p>Discover planned promotion options for creators and brands.</p>
+          <span class="link">Explore service →</span>
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div><h2>Featured Categories</h2><p>Explore what NovaHub is being prepared to offer.</p></div>
+      </div>
+      <div class="offer-grid">
+        <article class="offer">
+          <span class="tag">CONNECTIVITY</span>
+          <h3>Stay Connected</h3>
+          <p>Mobile data and airtime categories in one simple interface.</p>
+          <button data-service="Data">Explore connectivity</button>
+        </article>
+        <article class="offer">
+          <span class="tag">EVERYDAY ESSENTIALS</span>
+          <h3>Manage Your Bills</h3>
+          <p>A planned destination for supported household bill payments.</p>
+          <button data-service="Bills">Explore bills</button>
+        </article>
+        <article class="offer">
+          <span class="tag">ONLINE PRESENCE</span>
+          <h3>Social Media Services</h3>
+          <p>Promotional services to be listed after provider and service checks.</p>
+          <button data-service="Social Media Services">Explore social services</button>
+        </article>
+      </div>
+    </section>
+
+    <div class="lower">
+      <section class="panel" id="orders">
+        <h2>Recent Orders</h2>
+        <p class="desc">Keep track of your orders here once live ordering is connected.</p>
+        <div class="empty">
+          <div class="icon">▤</div>
+          <strong>No orders to display</strong>
+          <p>Your order list will appear here after real orders can be placed.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Quick Actions</h2>
+        <p class="desc">Your account tools.</p>
+        <button class="quick-action" data-action="My Profile"><span>◎ &nbsp; My Profile</span><span>↗</span></button>
+        <button class="quick-action" data-action="Fund Account"><span>＋ &nbsp; Fund Wallet</span><span>↗</span></button>
+        <button class="quick-action" data-action="Transaction History"><span>↻ &nbsp; Transactions</span><span>↗</span></button>
+        <button class="quick-action" data-action="Customer Support"><span>？ &nbsp; Customer Support</span><span>↗</span></button>
+      </section>
+    </div>
+
+    <footer class="footer">
+      © <span id="year"></span> NovaHub. All rights reserved.<br><br>
+      <a href="index.html">← Back to homepage</a>
+    </footer>
+  </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modalTitle">NovaHub</h2>
+      <button class="close" id="close" aria-label="Close">×</button>
+    </div>
+    <p id="modalText"></p>
+    <button class="btn" id="ok">Continue</button>
+  </div>
+</div>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const messages = {
+  "Data":"The data section is being prepared. Available networks, data plans and actual prices will appear once a supplier is connected and tested.",
+  "Airtime":"The airtime section is being prepared. Real network options and recharge orders will be enabled after the supplier integration is ready.",
+  "Bills":"Electricity and cable TV options will be added after the relevant bill-payment providers are connected and tested.",
+  "Social Media Services":"Social media service options will be published after suppliers, service terms and delivery methods have been checked.",
+  "Fund Account":"Wallet funding is not live yet. We must configure secure payment processing and verify payment notifications before accepting funds.",
+  "Transaction History":"Your real transaction records will appear after customer accounts, orders and the database have been connected.",
+  "My Profile":"Customer profiles will be enabled after secure registration and login are implemented.",
+  "Customer Support":"Official support details will be added when a customer support channel is ready."
+};
+
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalText = document.getElementById("modalText");
+const closeButton = document.getElementById("close");
+const okButton = document.getElementById("ok");
+
+function showModal(name){
+  modalTitle.textContent = name;
+  modalText.textContent = messages[name] || "This section is being prepared for launch.";
+  modal.classList.add("open");
+  okButton.focus();
+}
+function hideModal(){modal.classList.remove("open")}
+
+document.querySelectorAll("[data-service]").forEach(button=>{
+  button.addEventListener("click",()=>showModal(button.dataset.service));
+});
+document.querySelectorAll("[data-action]").forEach(button=>{
+  button.addEventListener("click",()=>showModal(button.dataset.action));
+});
+closeButton.addEventListener("click",hideModal);
+okButton.addEventListener("click",hideModal);
+modal.addEventListener("click",event=>{
+  if(event.target===modal)hideModal();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")hideModal();
+});
+</script>
+</body>
+</html>
