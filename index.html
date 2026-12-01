@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0812">
+  <meta name="description" content="Discover NovaHub, your convenient destination for data, airtime, bill payments and social media services in Nigeria.">
+  <title>NovaHub — Your Digital World, Connected</title>
+  <style>
+    :root {
+      --bg: #0b0812;
+      --panel: #171120;
+      --purple: #a855f7;
+      --light-purple: #d8b4fe;
+      --silver: #e5e1ed;
+      --muted: #b4aabd;
+      --line: rgba(205,180,255,.17);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(ellipse at 80% 0%, #382054 0%, transparent 38%),
+        var(--bg);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(11,8,18,.94);
+      backdrop-filter: blur(14px);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--purple); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      font-size: 13px;
+      color: var(--silver);
+    }
+
+    nav a:hover { color: var(--light-purple); }
+
+    .nav-cta, .primary-btn {
+      display: inline-block;
+      background: linear-gradient(100deg,#7e22ce,#a855f7);
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      font-weight: 800;
+      padding: 12px 18px;
+      cursor: pointer;
+    }
+
+    main { overflow: hidden; }
+
+    .container { width: min(1080px,90%); margin: auto; }
+
+    .hero {
+      padding: 88px 0 76px;
+      text-align: center;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: rgba(168,85,247,.09);
+      border-radius: 30px;
+      padding: 8px 14px;
+      color: var(--light-purple);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(42px,8vw,78px);
+      line-height: 1.04;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg,#c084fc,#f4eaff,#a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 690px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 13px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .secondary-btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--silver);
+      font-weight: 700;
+    }
+
+    .trust-line {
+      color: #c9bdd6;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+
+    section { padding: 55px 0; }
+
+    .section-top {
+      max-width: 690px;
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      color: var(--light-purple);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(27px,5vw,40px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 16px;
+    }
+
+    .service {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: linear-gradient(145deg,#21172e,#120e1a);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 25px;
+      color: white;
+      cursor: pointer;
+      min-height: 205px;
+      transition: transform .2s,border-color .2s;
+    }
+
+    .service:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple);
+    }
+
+    .service-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      background: #352044;
+      border-radius: 14px;
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .service h3 { font-size: 19px; margin-bottom: 9px; }
+
+    .service p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .service-link {
+      display: block;
+      color: var(--light-purple);
+      font-size: 12px;
+      font-weight: 800;
+      margin-top: 17px;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 15px;
+    }
+
+    .benefit {
+      padding: 23px;
+      background: rgba(24,17,34,.85);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+    }
+
+    .benefit-icon { font-size: 24px; margin-bottom: 15px; }
+
+    .benefit h3 { font-size: 16px; margin-bottom: 9px; }
+
+    .benefit p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .story {
+      background: linear-gradient(135deg,#21142f,#110d19);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: clamp(25px,5vw,45px);
+    }
+
+    .story p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+      margin-top: 13px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 15px;
+      counter-reset: steps;
+    }
+
+    .step {
+      counter-increment: steps;
+      padding: 22px;
+      border-top: 1px solid #8051a7;
+      background: rgba(24,17,34,.65);
+      border-radius: 0 0 15px 15px;
+    }
+
+    .step::before {
+      content: "0" counter(steps);
+      display: block;
+      color: var(--light-purple);
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 13px;
+    }
+
+    .step h3 { font-size: 16px; margin-bottom: 8px; }
+
+    .step p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 45px 25px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: radial-gradient(ellipse at top,#39204e,#15101d 70%);
+    }
+
+    .cta p {
+      max-width: 580px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .cta .primary-btn { margin-top: 23px; }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 19px 0;
+    }
+
+    .faq-item h3 { font-size: 15px; margin-bottom: 8px; }
+
+    .faq-item p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .notice {
+      background: rgba(25,18,36,.85);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 25px;
+    }
+
+    footer {
+      margin-top: 55px;
+      text-align: center;
+      border-top: 1px solid var(--line);
+      padding: 28px 5%;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      background: rgba(0,0,0,.8);
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      width: min(430px,100%);
+      background: #171120;
+      border: 1px solid #70419a;
+      border-radius: 20px;
+      padding: 25px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .close {
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    .modal-box p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    @media(max-width:700px) {
+      nav { gap: 12px; }
+      nav a:not(.nav-cta) { display: none; }
+      .benefits { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width:520px) {
+      header { padding: 17px 5%; }
+      .logo { font-size: 22px; }
+      .hero { padding: 62px 0 48px; }
+      h1 { letter-spacing: -2px; }
+      .hero-copy { font-size: 14px; }
+      .services { gap: 11px; }
+      .service { padding: 17px; min-height: 220px; }
+      .service h3 { font-size: 16px; }
+      .service p { font-size: 12px; }
+      .service-icon { margin-bottom: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#home" class="logo">NOVA<span>HUB</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#why-us">Why NovaHub</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#services">Explore Services ↗</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="container">
+      <section class="hero">
+        <div class="eyebrow">WELCOME TO A SMARTER DIGITAL EXPERIENCE</div>
+        <h1>Your Digital Life.<br><span class="gradient">One Powerful Hub.</span></h1>
+        <p class="hero-copy">
+          Welcome to NovaHub, your destination for everyday digital
+          essentials. We are building a simpler way to access mobile
+          data, airtime, bill payments and social media services—all
+          through one modern, convenient platform.
+          Less hassle. More convenience. More time for what matters.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#services">Explore Our Services ↗</a>
+          <a class="secondary-btn" href="#why-us">Why Choose NovaHub?</a>
+        </div>
+        <p class="trust-line">Designed for convenience · Built around your needs · Made for everyday use</p>
+      </section>
+
+      <section id="services">
+        <div class="section-top">
+          <div class="section-label">WHAT YOU CAN FIND HERE</div>
+          <h2>Your everyday digital needs, all in one place.</h2>
+          <p class="section-copy">
+            No need to navigate a complicated website. NovaHub is being
+            designed to make finding the service you need simple and
+            straightforward. Choose a category to learn more.
+          </p>
+        </div>
+
+        <div class="services">
+          <button class="service" data-service="Data">
+            <span class="service-icon">◈</span>
+            <h3>Mobile Data</h3>
+            <p>Find a convenient way to explore data bundles for staying connected, browsing, learning and working online.</p>
+            <span class="service-link">Explore Data →</span>
+          </button>
+
+          <button class="service" data-service="Airtime">
+            <span class="service-icon">⌁</span>
+            <h3>Airtime</h3>
+            <p>Get ready to recharge through a straightforward service experience designed with ease and convenience in mind.</p>
+            <span class="service-link">Explore Airtime →</span>
+          </button>
+
+          <button class="service" data-service="Bills">
+            <span class="service-icon">▤</span>
+            <h3>Bill Payments</h3>
+            <p>Our planned bills category brings everyday payments such as electricity and cable TV into one convenient destination.</p>
+            <span class="service-link">Explore Bills →</span>
+          </button>
+
+          <button class="service" data-service="Social Media Services">
+            <span class="service-icon">✧</span>
+            <h3>Social Media Services</h3>
+            <p>Discover planned promotional services for creators, brands and people who want to build their online presence.</p>
+            <span class="service-link">Explore Social Services →</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="why-us">
+        <div class="section-top">
+          <div class="section-label">THE NOVAHUB DIFFERENCE</div>
+          <h2>Why choose NovaHub?</h2>
+          <p class="section-copy">
+            Everyday digital tasks should not feel complicated. Our goal
+            is to create a platform that puts simplicity, transparency
+            and customer experience first.
+          </p>
+        </div>
+
+        <div class="benefits">
+          <article class="benefit">
+            <div class="benefit-icon">✦</div>
+            <h3>Simple to Navigate</h3>
+            <p>A clear layout helps you find the service you need without getting lost in confusing menus.</p>
+          </article>
+          <article class="benefit">
+            <div class="benefit-icon">◈</div>
+            <h3>Multiple Services</h3>
+            <p>Our vision is to bring data, airtime, bills and social media services together in one destination.</p>
+          </article>
+          <article class="benefit">
+            <div class="benefit-icon">◇</div>
+            <h3>Transparency First</h3>
+            <p>We want customers to understand service prices, payment steps and order status before placing an order.</p>
+          </article>
+          <article class="benefit">
+            <div class="benefit-icon">⌁</div>
+            <h3>Designed for Mobile</h3>
+            <p>Browse a modern, responsive interface designed to work on phones, tablets and computers.</p>
+          </article>
+          <article class="benefit">
+            <div class="benefit-icon">◎</div>
+            <h3>Customer-Focused</h3>
+            <p>Our aim is to make service information clear and provide a straightforward route to support when available.</p>
+          </article>
+          <article class="benefit">
+            <div class="benefit-icon">🔒</div>
+            <h3>Security Matters</h3>
+            <p>Before launch, we plan to use secure payment handling and protect sensitive integration keys on the server.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="story">
+          <div class="section-label">OUR VISION</div>
+          <h2>A better way to access digital essentials.</h2>
+          <p>
+            NovaHub is being developed with a simple idea: accessing
+            everyday digital services should be easy to understand.
+            Whether you need internet access, airtime, help with a
+            household bill or support for your online presence, we want
+            you to have one clear starting point.
+          </p>
+          <p>
+            We are working towards a platform that combines useful
+            services with a clean design, clear information and a
+            customer-first approach. Our priority is to build the
+            experience properly, verify service providers and prepare
+            reliable order and payment processes before accepting live
+            transactions.
+          </p>
+        </div>
+      </section>
+
+      <section id="how-it-works">
+        <div class="section-top">
+          <div class="section-label">A SIMPLE JOURNEY</div>
+          <h2>How NovaHub is designed to work</h2>
+          <p class="section-copy">Our planned customer journey keeps the steps clear from start to finish.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <h3>Choose a Service</h3>
+            <p>Select the category that matches what you need, from data and airtime to bills and social services.</p>
+          </article>
+          <article class="step">
+            <h3>Review the Details</h3>
+            <p>Before launch, each live service will display its available options, applicable prices and required information.</p>
+          </article>
+          <article class="step">
+            <h3>Place and Track Your Order</h3>
+            <p>Once ordering is enabled, the goal is to provide a clear checkout process and order-status updates.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="cta">
+          <div class="section-label">YOUR NEXT DIGITAL DESTINATION</div>
+          <h2>Simple services. <span class="gradient">One NovaHub.</span></h2>
+          <p>
+            Explore our service categories and follow our progress as
+            we prepare the platform for launch. We want your experience
+            to be straightforward from the very first visit.
+          </p>
+          <a class="primary-btn" href="#services">Discover Our Services ↗</a>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="section-top">
+          <div class="section-label">HELPFUL INFORMATION</div>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <article class="faq-item">
+          <h3>What is NovaHub?</h3>
+          <p>NovaHub is a digital services platform in development, planned to bring data, airtime, bill payments and social media services together.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can I buy services right now?</h3>
+          <p>The website is currently a preview. Live purchases will be enabled after suppliers, pricing, secure payments and order processing have been configured and tested.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Will I see the price before ordering?</h3>
+          <p>Our goal is to display clear prices and service details before a customer confirms a live order.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How can I get help?</h3>
+          <p>Customer support contact details will be published here once an official support channel is set up.</p>
+        </article>
+
+        <div class="notice">
+          <strong style="color:#e5d2ff">Launch status</strong><br>
+          NovaHub is currently under development. This preview does not
+          process purchases, accept payments or deliver services.
+          Service availability, prices, delivery times, and support
+          arrangements will be confirmed before launch.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="logo">NOVA<span>HUB</span></div>
+    <p style="margin-top:12px">Your digital world, connected.</p>
+    <p style="margin-top:12px">© <span id="year"></span> NovaHub. All rights reserved.</p>
+    <p style="margin-top:8px">Digital services made simpler.</p>
+  </footer>
+
+  <div class="modal" id="serviceModal" role="dialog"
+       aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h2 id="modalTitle">Service</h2>
+        <button class="close" id="closeModal" aria-label="Close dialog">×</button>
+      </div>
+      <p id="modalDescription">
+        We are preparing this service for launch.
+      </p>
+      <p style="margin-top:14px">
+        This preview does not accept orders or payments yet.
+        Please check back when the service is officially available.
+      </p>
+      <button class="primary-btn" id="understood" style="width:100%;margin-top:20px">Got it</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const descriptions = {
+      "Data": "Explore our planned mobile data service for staying connected, browsing and everyday internet use.",
+      "Airtime": "Our airtime service is being prepared to make mobile recharges straightforward and convenient.",
+      "Bills": "Our planned bills section will cover supported payments such as electricity and cable TV once integrations are ready.",
+      "Social Media Services": "We plan to offer social media promotional options. Available services and providers will be reviewed before launch."
+    };
+
+    const modal = document.getElementById("serviceModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+    const closeModal = document.getElementById("closeModal");
+    const understood = document.getElementById("understood");
+
+    document.querySelectorAll("[data-service]").forEach(button => {
+      button.addEventListener("click", () => {
+        const service = button.dataset.service;
+        modalTitle.textContent = service;
+        modalDescription.textContent = descriptions[service];
+        modal.classList.add("open");
+        understood.focus();
+      });
+    });
+
+    function hideModal() {
+      modal.classList.remove("open");
+    }
+
+    closeModal.addEventListener("click", hideModal);
+    understood.addEventListener("click", hideModal);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) hideModal();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") hideModal();
+    });
+  </script>
+</body>
+</html>
